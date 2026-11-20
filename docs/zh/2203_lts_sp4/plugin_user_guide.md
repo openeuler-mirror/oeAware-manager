@@ -303,4 +303,4 @@ oeawarectl -e xcall_tune
 
 #### 使用方法
 
-此调优能力暂未集成至oeAware中，请参考 [《Gazelle用户指南》](https://gitee.com/openeuler/gazelle/blob/master/doc/user-guide.md)。
+此调优能力暂未集成至oeAware中，请参考 [《Gazelle用户指南》](https://atomgit.com/openeuler/gazelle/blob/master/doc/zh/user-guide.md)。

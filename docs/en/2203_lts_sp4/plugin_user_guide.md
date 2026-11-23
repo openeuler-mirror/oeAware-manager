@@ -303,4 +303,4 @@ This plugin is an external plugin and is not installed together with oeAware. Yo
 
 #### How to Use
 
-This tuning capability has not been integrated into oeAware. For details, see [Gazelle User Guide](https://gitcode.com/openeuler/gazelle/blob/master/doc/en/user-guide_en.md).
+This tuning capability has not been integrated into oeAware. For details, see [Gazelle User Guide](https://atomgit.com/openeuler/gazelle/blob/master/doc/en/user-guide_en.md).

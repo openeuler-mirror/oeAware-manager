@@ -1,0 +1,6 @@
+label: oeAware User Guide
+isManual: true
+description: Intelligently enable tuning features based on dynamic system behavior detection.
+sections:
+  - label: oeAware User Guide
+    href: ./oeaware_user_guide.md

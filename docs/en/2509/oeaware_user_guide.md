@@ -18,7 +18,7 @@ Start the oeAware service and then run the `oeawarectl` command to use it.
 
 ### Service Startup
 
-Run the `systemd` command to start the service. oeAware is started by default after the installation.
+Start the service through systemd. oeAware is started by default after the installation.
 
 ```shell
 systemctl start oeaware
@@ -167,7 +167,7 @@ If the operation fails, an error description is returned.
 oeawarectl --info
 ```
 
-Displays the description information and running status of the tunning instance.
+Displays the description information and running status of the tuning instance.
 
 #### Querying the Subscription Relationship of Running Instances
 
@@ -270,9 +270,9 @@ usage: oeawarectl analysis [options]...
    --docker-cpu-usage-threshold     set docker cpu usage threshold.
 ```
 
---`l1-miss-threshold` is used to set the threshold for L1 TLB miss. If the miss rate exceeds this threshold, it is considered high.
+`--l1-miss-threshold` is used to set the threshold for L1 TLB miss. If the miss rate exceeds this threshold, it is considered high.
 
---`l2-miss-threshold` is used to set the threshold for L2 TLB miss. If the miss rate exceeds this threshold, it is considered high.
+`--l2-miss-threshold` is used to set the threshold for L2 TLB miss. If the miss rate exceeds this threshold, it is considered high.
 
 Example:
 
@@ -390,7 +390,7 @@ The instance uses a Publish-Subscribe pattern, obtaining data through a Subscrib
 | void UpdateData(const DataList &dataList) | dataList: subscribed data| | When a topic is subscribed to, this topic updates data through UpdateData every period.|
 | Result Enable(const std::string &param = "") | param: reserved for future use| | Enable this instance.|
 | void Disable() | | | Disable the instance.|
-| void Run() | | | Execute the run function in every period.|
+| void Run() | | | Execute the Run function every period.|
 
 ### Instance Example
 
@@ -471,7 +471,7 @@ If not, perform the following steps to enable it:
 
 Go to MISC Config --> SPE in the BIOS. If the SPE is set to `Disable`, switch it to `Enable`. If you cannot find this option, the BIOS version may be outdated.
 
-Access `vim /boot/efi/EFI/openEuler/grub.cfg` of the system, locate the startup item corresponding to the kernel version, and add `kpti=off` to the end of the startup item. Example:
+On the system, run `vim /boot/efi/EFI/openEuler/grub.cfg`, locate the startup item corresponding to the kernel version, and add `kpti=off` to the end of the startup item. Example:
 
 ```sh
 linux   /vmlinuz-4.19.90-2003.4.0.0036.oe1.aarch64 root=/dev/mapper/openeuler-root ro rd.lvm.lv=openeuler/root rd.lvm.lv=openeuler/swap video=VGA-1:640x480-32@60me rhgb quiet  smmu.bypassdev=0x1000:0x17 smmu.bypassdev=0x1000:0x15 crashkernel=1024M,high video=efifb:off video=VGA-1:640x480-32@60me kpti=off
@@ -532,7 +532,7 @@ System tuning plugin
 | smc_tune | AArch64| Enable SMC acceleration to provide transparent acceleration for TCP connections.| None|
 | xcall_tune | AArch64| Reduce system call noise to improve system performance.| thread_collector::thread_collector |
 | seep_tune | AArch64| Enable the intelligent power mode to reduce system power consumption.| None|
-| transparent_hugepage_tune | AArch64/x86| Enable transparent huge pages to reduce the tlb-miss rate.| None|
+| transparent_hugepage_tune | AArch64/x86| Enable transparent huge pages to reduce the TLB-miss rate.| None|
 | preload_tune | AArch64| Load dynamic libraries seamlessly.| None|
 | realtime_tune | AArch64/x86| Enable real-time tuning by adjusting kernel parameters and system configurations to improve real-time system performance.| None|
 
@@ -578,18 +578,18 @@ Note:
 1. Install kernel-rt using `yum install kernel-rt`.
 2. Install oeAware using `yum install oeAware-manager`.
 
-**Enable the realtime function:**
+**Enable real-time tuning:**
 
 1. Configure `realtime.yaml`, specifying the cores to isolate and selecting the options to enable.
-2. Run the `oeawarectl -e realtime_tune` command to enable the realtime function.
+2. Run the `oeawarectl -e realtime_tune` command to enable real-time tuning.
 3. Wait until `Instance enable successfully` is displayed and restart the system.
 4. After restart, run the `oeawarectl -q` command to check whether oeAware is started properly.
 
-**Disable the realtime function:**
+**Disable real-time tuning:**
 
-1. Run the `oeawarectl -d realtime_tune` command to disable the realtime function.
+1. Run the `oeawarectl -d realtime_tune` command to disable real-time tuning.
 2. Wait until `Instance disable successfully` is displayed and restart the system.
-3. After restart, run the `oeawarectl -q` command to check whether the realtime function is disabled.
+3. After restart, run the `oeawarectl -q` command to check whether real-time tuning is disabled.
 
 **Precautions:**
 
@@ -604,7 +604,7 @@ xcall.yaml
 
 ``` yaml
 redis: # Thread name
-    - xcall_1: 1 # xcall_1 indicates the xcall tunning method. Currently, only xcall_1 is supported, where 1 indicates the system call to be optimized.
+    - xcall_1: 1 # xcall_1 indicates the xcall tuning method. Currently, only xcall_1 is supported, where 1 indicates the system call to be optimized.
 mysql:
     - xcall_1: 1
 node:
@@ -620,7 +620,7 @@ Path: `/etc/oeAware/preload.yaml`
   so: ""
 ```
 
-Run the `oeawarectl -e preload_tune` command to load the .so file to the corresponding process based on the configuration file.
+Run the `oeawarectl -e preload_tune` command to load the .so file into the corresponding process based on the configuration file.
 
 #### Restrictions
 
@@ -662,7 +662,7 @@ oeawarectl -i numafast
 
 #### tune_numa_mem_access Usage
 
-You can run the `--help` command to view all parameters and their functions of tune_numa_mem_access.
+You can run the `--help` command to view all parameters of tune_numa_mem_access and their functions.
 
 ```shell
 [root@localhost ~]# oeawarectl -e tune_numa_mem_access -cmd "--help cmd"

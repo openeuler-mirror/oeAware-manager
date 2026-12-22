@@ -18,7 +18,7 @@ Start the oeAware service and then run the `oeawarectl` command to use it.
 
 ### Service Startup
 
-Run the `systemd` command to start the service. oeAware is started by default after the installation.
+Start the service through systemd. oeAware is started by default after the installation.
 
 ```shell
 systemctl start oeaware
@@ -171,7 +171,7 @@ If the operation fails, an error description is returned.
 oeawarectl --info
 ```
 
-Displays the description information and running status of the tunning instance.
+Displays the description information and running status of the tuning instance.
 
 #### Querying the Subscription Relationship of Running Instances
 
@@ -274,9 +274,9 @@ usage: oeawarectl analysis [options]...
    --docker-cpu-usage-threshold     set docker cpu usage threshold.
 ```
 
---`l1-miss-threshold` is used to set the threshold for L1 TLB miss. If the miss rate exceeds this threshold, it is considered high.
+`--l1-miss-threshold` is used to set the threshold for L1 TLB miss. If the miss rate exceeds this threshold, it is considered high.
 
---`l2-miss-threshold` is used to set the threshold for L2 TLB miss. If the miss rate exceeds this threshold, it is considered high.
+`--l2-miss-threshold` is used to set the threshold for L2 TLB miss. If the miss rate exceeds this threshold, it is considered high.
 
 Example:
 
@@ -395,7 +395,7 @@ The instance uses a Publish-Subscribe pattern, obtaining data through a Subscrib
 | void UpdateData(const DataList &dataList) | dataList: subscribed data| | When a topic is subscribed to, this topic updates data through UpdateData every period.|
 | Result Enable(const std::string &param = "") | param: reserved for future use| | Enable this instance.|
 | void Disable() | | | Disable the instance.|
-| void Run() | | | Execute the run function in every period.|
+| void Run() | | | Execute the Run function every period.|
 
 ### Instance Example
 
@@ -476,7 +476,7 @@ If not, perform the following steps to enable it:
 
 Go to MISC Config --> SPE in the BIOS. If the SPE is set to `Disable`, switch it to `Enable`. If you cannot find this option, the BIOS version may be outdated.
 
-Access `vim /boot/efi/EFI/openEuler/grub.cfg` of the system, locate the startup item corresponding to the kernel version, and add `kpti=off` to the end of the startup item. Example:
+On the system, run `vim /boot/efi/EFI/openEuler/grub.cfg`, locate the startup item corresponding to the kernel version, and add `kpti=off` to the end of the startup item. Example:
 
 ```sh
 linux   /vmlinuz-4.19.90-2003.4.0.0036.oe1.aarch64 root=/dev/mapper/openeuler-root ro rd.lvm.lv=openeuler/root rd.lvm.lv=openeuler/swap video=VGA-1:640x480-32@60me rhgb quiet  smmu.bypassdev=0x1000:0x17 smmu.bypassdev=0x1000:0x15 crashkernel=1024M,high video=efifb:off video=VGA-1:640x480-32@60me kpti=off
@@ -537,14 +537,15 @@ System tuning plugin
 | smc_tune | AArch64| Enable SMC acceleration to provide transparent acceleration for TCP connections.| None|
 | xcall_tune | AArch64| Reduce system call noise to improve system performance.| thread_collector::thread_collector |
 | seep_tune | AArch64| Enable the intelligent power mode to reduce system power consumption.| None|
-| transparent_hugepage_tune | AArch64/x86| Enable transparent huge pages to reduce the tlb-miss rate.| None|
+| transparent_hugepage_tune | AArch64/x86| Enable transparent huge pages to reduce the TLB-miss rate.| None|
 | preload_tune | AArch64| Load dynamic libraries seamlessly.| None|
 | binary_tune | AArch64| Bind special binary files running inside the container to physical CPU cores. Programs that require tuning are identified by parsing specific sections of their ELF files, and CPU affinity is set according to the configuration to improve performance.| env_info::static, env_info::realtime, thread_collector::thread_collector, docker_collector::docker_collector |
 | cluster_tune | AArch64| Enable CPU cluster scheduling to optimize performance.| None|
-| dynamic_smt_tune | AArch64| In low-load scenarios, physical cores are preferentially allocated to minimize inter-core interference of from hyper-threading.| None|
+| dynamic_smt_tune | AArch64| In low-load scenarios, physical cores are preferentially allocated to minimize inter-core interference from hyper-threading.| None|
 | numa_sched_tune | AArch64| In scenarios with NUMA bottlenecks, try to schedule threads on the same NUMA node throughout their lifecycle.| None|
-| hardirq_tune | AArch64| Bind NIC queue interrupts to the NUMA node where the corresponding workload runs, minimizing cross-NUMA access.| None|
-| multi_net_path | AArch64| Perform NIC multipath tunning, ensuring each interrupt processes only the workload on its own NUMA node.| None|
+| net_hard_irq_tune | AArch64| Bind NIC queue interrupts to the NUMA node where the corresponding workload runs, minimizing cross-NUMA access.| None|
+| multi_net_path_tune | AArch64| Perform NIC multipath tuning, ensuring each interrupt processes only the workload on its own NUMA node.| None|
+| soft_domain_tune | AArch64| Domain-based scheduling tuning. For a workload with multiple instances, each instance is scheduled within an independent scheduling domain wherever possible for better affinity.| env_info::static, thread_collector::thread_collector, docker_collector::docker_collector |
 
 #### Configuration File
 
@@ -552,7 +553,7 @@ System tuning plugin
 
 ``` yaml
 redis: # Thread name
-    - xcall_1: 1 # xcall_1 indicates the xcall tunning method. Currently, only xcall_1 is supported, where 1 indicates the system call to be optimized.
+    - xcall_1: 1 # xcall_1 indicates the xcall tuning method. Currently, only xcall_1 is supported, where 1 indicates the system call to be optimized.
 mysql:
     - xcall_1: 1
 node:
@@ -570,7 +571,44 @@ Path: `/etc/oeAware/preload.yaml`
   so: ""
 ```
 
-Run the `oeawarectl -e preload_tune` command to load the .so file to the corresponding process based on the configuration file.
+Run the `oeawarectl -e preload_tune` command to load the .so file into the corresponding process based on the configuration file.
+
+##### soft_domain.yaml
+
+Configuration file path: `/etc/oeAware/plugin/soft_domain.yaml`
+
+Configuration description:
+
+```yaml
+- type: Configuration type. The value can be "docker" or "process".
+  * docker: Perform domain-based scheduling for Docker containers.
+  * process: Perform domain-based scheduling for processes (disabled by default; only the configured processes are scheduled by domain).
+- whitelist: Whitelist. Wildcards are supported for matching (for example, "mysql*").
+- cpu_num: CPU quota in string format. It cannot exceed the number of CPUs on a single NUMA node.
+```
+
+Note:
+
+1. `cpu_num` cannot exceed the number of CPUs on a single NUMA node. Otherwise, configuration validation fails.
+2. If the configuration file does not exist or is empty, nothing is configured by default.
+3. Once a container is bound to a NUMA node, the binding is not changed.
+4. If no configuration is required, you can leave the file empty or delete all configuration items.
+
+Example of Docker container domain-based configuration:
+
+```yaml
+- type: "docker"
+  whitelist: ["mysql*", "redis*"]
+  cpu_num: "16"
+```
+
+Example of process domain-based configuration:
+
+```yaml
+- type: "process"
+  whitelist: ["mysqld", "redis-server"]
+  cpu_num: "8"
+```
 
 ### libub_tune.so
 
@@ -611,7 +649,7 @@ oeawarectl -i numafast
 
 #### tune_numa_mem_access Usage
 
-You can run the `--help` command to view all parameters and their functions of tune_numa_mem_access.
+You can run the `--help` command to view all parameters of tune_numa_mem_access and their functions.
 
 ```shell
 [root@localhost ~]# oeawarectl -e tune_numa_mem_access -cmd "--help cmd"

@@ -35,7 +35,7 @@ enable_list: # The plugin is enabled by default.
    - name: libtest.so # Configure the plugin and enable all instances of the plugin.
    - name: libtest1.so # Configure plugin instances and enable these plugin instances.
      instances:
-      - instance1 
+      - instance1
       - instance2
       ...
    ...
@@ -380,17 +380,17 @@ The instance uses a Publish-Subscribe pattern, obtaining data through a Subscrib
 | Attribute| Type| Description|
 | --- | --- | --- |
 | name | string | Instance name.|
-| version | string | Instance version (reserved).|  
+| version | string | Instance version (reserved).|
 | description | string | Instance description.|
 | supportTopics | vector\<Topic> | Supported topics.|
-| priority | int | Instance execution priority (tuning > awareness > collection).| 
+| priority | int | Instance execution priority (tuning > awareness > collection).|
 | type | int | Instance type, which is identified by bits. The second bit indicates a single execution instance, the third bit indicates a collection instance, the fourth bit indicates an awareness instance, and the fifth bit indicates a tuning instance.|
-| period | int | Instance execution period, in milliseconds. The value is a multiple of 10.| 
+| period | int | Instance execution period, in milliseconds. The value is a multiple of 10.|
 
 ### API Description
 
 | Function Name| Parameter| Return Value| Description|
-| --- | --- | --- | --- | 
+| --- | --- | --- | --- |
 |Result OpenTopic(const Topic &topic) | topic: topic to be opened| | Open the specified topic.|
 | void CloseTopic(const Topic &topic) | topic: topic to be closed| |Close the specified topic.|
 | void UpdateData(const DataList &dataList) | dataList: subscribed data| | When a topic is subscribed to, this topic updates data through UpdateData every period.|
@@ -432,14 +432,14 @@ public:
         return oeaware::Result(OK);
     }
     void Disable() override {
-        
+
     }
     void Run() override {
         DataList dataList;
         oeaware::SetDataListTopic(&dataList, "test", "test", "");
         dataList.len = 1;
         dataList.data = new void* [1];
-        dataList.data[0] = &pubData; 
+        dataList.data[0] = &pubData;
         Publish(dataList);
     }
 private:
@@ -663,7 +663,7 @@ oeawarectl -i numafast
 ### libscenario_numa.so
 
 | Instance Name| Architecture| Description| Subscription| Topic|
-| --- | --- | --- | --- | --- | 
+| --- | --- | --- | --- | --- |
 | scenario_numa | AArch64| Obtain the cross-NUMA memory access ratio in the current environment. It is used by instances or SDKs through subscription (and cannot be enabled independently).| pmu_uncore_collector::uncore | system_score |
 
 ### libtune_numa.so
@@ -810,3 +810,4 @@ Permission description:
 - Server executable file: 750
 
 - Service configuration file: 640
+

@@ -544,8 +544,8 @@ fsdisk
 | cluster_tune | aarch64 | 启用CPU cluster调度来优化性能 | 无 |
 | dynamic_smt_tune | aarch64 | 低负载场景优先分配物理核，减少超线程的核间干扰 | 无 |
 | numa_sched_tune | aarch64 | 针对有numa瓶颈的场景，让线程在整个生命周期尽可能在同numa内调度 | 无 |
-| hardirq_tune | aarch64 | 将网卡队列对应的中断尽量和使用该中断的业务绑定在相同numa上，减少跨numa访问 | 无 |
-| multi_net_path | aarch64 | 网卡多路径调优，每个中断只处理所在numa上的业务 | 无 |
+| net_hard_irq_tune | aarch64 | 将网卡队列对应的中断尽量和使用该中断的业务绑定在相同numa上，减少跨numa访问 | 无 |
+| multi_net_path_tune | aarch64 | 网卡多路径调优，每个中断只处理所在numa上的业务 | 无 |
 | realtime_tune | aarch64/x86 | 实时性调优，通过调整内核参数和系统配置提升系统实时性能 | 无 |
 
 #### 配置文件

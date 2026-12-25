@@ -275,10 +275,8 @@ usage: oeawarectl analysis [options]...
 ```
 
 --l1-miss-threshold用于设置l1-tlb—miss阈值，超过这个阈值miss率为high。
---l1-miss-threshold用于设置l1-tlb-miss阈值，超过这个阈值miss率为high。（注意：选项名为l1-miss-threshold，但描述为tlb-miss，请确认为缓存 L1 cache miss 或 L1 TLB miss）
 
 --l2-miss-threshold用于设置l2-tlb—miss阈值，超过这个阈值miss率为high。
---l2-miss-threshold用于设置l2-tlb-miss阈值，超过这个阈值miss率为high。（注意：选项名为l2-miss-threshold，但描述为tlb-miss，请确认为缓存 L2 cache miss 或 L2 TLB miss）
 
 示例：
 
@@ -529,7 +527,6 @@ fsdisk
 
 | 实例名称 | 架构 | 说明 | 订阅 |
 | --- | --- | --- | --- |
-| analysis_aware | 分析当前环境的业务特征，并给出优化建议 | aarch64 | pmu_spe_collector::spe, pmu_counting_collector::net:netif_rx, pmu_sampling_collector::cycles, pmu_sampling_collector::skb:skb_copy_datagram_iovec, pmu_sampling_collector::net:napi_gro_receive_entry |
 | analysis_aware | aarch64 | 分析当前环境的业务特征，并给出优化建议 | pmu_spe_collector::spe, pmu_counting_collector::net:netif_rx, pmu_sampling_collector::cycles, pmu_sampling_collector::skb:skb_copy_datagram_iovec, pmu_sampling_collector::net:napi_gro_receive_entry |
 
 ### libsystem_tune.so
@@ -548,8 +545,8 @@ fsdisk
 | cluster_tune | aarch64 | 启用CPU cluster调度来优化性能 | 无 |
 | dynamic_smt_tune | aarch64 | 低负载场景优先分配物理核，减少超线程的核间干扰 | 无 |
 | numa_sched_tune | aarch64 | 针对有numa瓶颈的场景，让线程在整个生命周期尽可能在同numa内调度 | 无 |
-| hardirq_tune | aarch64 | 将网卡队列对应的中断尽量和使用该中断的业务绑定在相同numa上，减少跨numa访问 | 无 |
-| multi_net_path | aarch64 | 网卡多路径调优，每个中断只处理所在numa上的业务 | 无 |
+| net_hard_irq_tune | aarch64 | 将网卡队列对应的中断尽量和使用该中断的业务绑定在相同numa上，减少跨numa访问 | 无 |
+| multi_net_path_tune | aarch64 | 网卡多路径调优，每个中断只处理所在numa上的业务 | 无 |
 | soft_domain_tune | aarch64 | 分域调度调优，多实例业务单个实例尽量在独立的调度域内调度，更加亲和 | env_info::static, thread_collector::thread_collector, docker_collector::docker_collector | 
 
 #### 配置文件
